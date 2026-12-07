@@ -92,3 +92,16 @@ Demo accounts: ana@elearn.local and bogdan@elearn.local, password parola123.
 - [x] Stage 10: MariaDB and full CRUD
 - [x] Stage 11: authentication with JWT
 - [ ] Stage 12: Docker Compose
+
+## Stage 11: Checklist
+| ID | Requirement | Where (permalink) | How to check |
+| --- | --- | --- | --- |
+| S11-R1 | register creates an account; password stored only as a bcrypt hash | [routes/auth.js#L27-L54](https://github.com/RobertPru/Prunescu_Robert_proiectTW/blob/main/backend/src/routes/auth.js#L27-L54) | `SELECT parola_hash FROM users` |
+| S11-R2 | wrong login returns 401 with a message that does not say what was wrong | [routes/auth.js#L57-L74](https://github.com/RobertPru/Prunescu_Robert_proiectTW/blob/main/backend/src/routes/auth.js#L57-L74) | wrong password, unknown email |
+| S11-R3 | protected route returns 401 without token | [app.js#L20](https://github.com/RobertPru/Prunescu_Robert_proiectTW/blob/main/backend/src/app.js#L20), [middleware/auth.js](https://github.com/RobertPru/Prunescu_Robert_proiectTW/blob/main/backend/src/middleware/auth.js) | curl without header |
+| S11-R4 | two users see different lists | [routes/teme.js (req.user.id)](https://github.com/RobertPru/Prunescu_Robert_proiectTW/blob/main/backend/src/routes/teme.js) | log in as Ana, then Bogdan |
+| S11-R5 | another user's item gives 404 on read, update and delete | [routes/teme.js#L32-L44 (loadTema)](https://github.com/RobertPru/Prunescu_Robert_proiectTW/blob/main/backend/src/routes/teme.js#L32-L44) | curl with Ana's token on Bogdan's id |
+| S11-R6 | user_id comes only from req.user.id | [routes/teme.js](https://github.com/RobertPru/Prunescu_Robert_proiectTW/blob/main/backend/src/routes/teme.js) | search for `DEMO_USER_ID`, `req.body.user_id` |
+| S11-R7 | refresh keeps the session, logout closes it | [AuthContext.jsx#L7-L44](https://github.com/RobertPru/Prunescu_Robert_proiectTW/blob/main/frontend/src/auth/AuthContext.jsx#L7-L44) | refresh, then Ieșire |
+| S11-R8 | README Stage 11 section + AI log | [readme.md](https://github.com/RobertPru/Prunescu_Robert_proiectTW/blob/main/readme.md), [ai-log/etapa-11.md](https://github.com/RobertPru/Prunescu_Robert_proiectTW/blob/main/frontend/ai-log/etapa-11.md) | read |
+| S11-R9 | commit "Stage 11" pushed | [commit history](https://github.com/RobertPru/Prunescu_Robert_proiectTW/commits/main) | commit history |
