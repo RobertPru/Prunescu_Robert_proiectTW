@@ -25,9 +25,6 @@ Open `index.html` in a browser. No build step, no server.
 | Gemini     | brainstorming the data model, generating README for stage 1|
 Details per stage: see the `ai-log/` folder.
 
-## Status
-- [ ] Stage 1: static mockup
-- [ ] Stage 2: data logic in JavaScript
 ## Stage 4: Components built from data
 The raw JSON list is replaced with React components (`TemaCard` and `TemeList`). Data is passed via props. Empty state handles zero items gracefully.
 
@@ -54,3 +51,37 @@ The list lives in React state. Checking and deleting work from the page, and the
 The list is served by json-server from `db.json`. The app fetches it on load and shows a loading state and an error state.
 - terminal 1, `npm run api` -> http://localhost:3001
 - terminal 2, `npm run dev` -> http://localhost:5173
+
+## Stage 10: MariaDB and full CRUD
+MariaDB runs in Docker. Data lives in three tables (`users`, `categorii`, `teme`), with foreign keys,
+parameterized queries and a JOIN that brings the category name with every assignment. Editing is done on the detail page.
+
+    cp .env.example .env
+    docker compose up -d
+    cd backend
+    cp .env.example .env
+    npm install
+    npm run dev
+
+Reset the database to the sample data: `docker compose down -v`, then `docker compose up -d`.
+
+## Stage 10: Checklist
+| ID | Requirement | Where (permalink) | How to check |
+| --- | --- | --- | --- |
+| S10-R1 | three tables with primary and foreign keys | [database/schema.sql#L18-L45](https://github.com/RobertPru/Prunescu_Robert_proiectTW/blob/main/database/schema.sql#L18-L45) | read |
+| S10-R2 | data survives server and container restart | [docker-compose.yml (volume)](https://github.com/RobertPru/Prunescu_Robert_proiectTW/blob/main/docker-compose.yml#L17-L21) | restart, refresh |
+| S10-R3 | list shows the category name via JOIN | [routes/teme.js#L11-L16 (SELECT_TEMA)](https://github.com/RobertPru/Prunescu_Robert_proiectTW/blob/main/backend/src/routes/teme.js#L11-L16) | open the list |
+| S10-R4 | add, edit, toggle, delete from the UI | [TemaDetaliuPage.jsx#L82-L144](https://github.com/RobertPru/Prunescu_Robert_proiectTW/blob/main/frontend/src/pages/TemaDetaliuPage.jsx#L82-L144) | try each |
+| S10-R5 | no SQL built from client values | [routes/teme.js (all queries use ?)](https://github.com/RobertPru/Prunescu_Robert_proiectTW/blob/main/backend/src/routes/teme.js) | search for `${` in queries |
+| S10-R6 | .env not on GitHub, app user is not root | [.gitignore](https://github.com/RobertPru/Prunescu_Robert_proiectTW/blob/main/.gitignore), [backend/.env.example](https://github.com/RobertPru/Prunescu_Robert_proiectTW/blob/main/backend/.env.example) | repo file list |
+| S10-R7 | compose up starts the DB, down -v resets it | [docker-compose.yml](https://github.com/RobertPru/Prunescu_Robert_proiectTW/blob/main/docker-compose.yml) | run both |
+| S10-R8 | README Stage 10 section + AI log | [readme.md](https://github.com/RobertPru/Prunescu_Robert_proiectTW/blob/main/readme.md), [ai-log/etapa-10.md](https://github.com/RobertPru/Prunescu_Robert_proiectTW/blob/main/frontend/ai-log/etapa-10.md) | read |
+| S10-R9 | commit "Stage 10" pushed | [commit history](https://github.com/RobertPru/Prunescu_Robert_proiectTW/commits/main) | commit history |
+
+## Status
+- [x] Stage 1: static mockup
+- [x] Stage 2: data logic in JavaScript
+- [x] Stage 3 – Stage 8: React frontend
+- [x] Stage 9: own backend with Express
+- [x] Stage 10: MariaDB and full CRUD
+- [ ] Stage 11: authentication with JWT
