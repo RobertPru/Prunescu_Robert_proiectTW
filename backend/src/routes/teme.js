@@ -4,8 +4,8 @@ import { parseId, valideazaTema } from "../validation.js";
 
 const router = Router();
 
-// Etapa 10: utilizator demo fix. În Etapa 11 este înlocuit cu id-ul din token.
-const DEMO_USER_ID = 1;
+// Regula de proprietate: fiecare interogare filtrează după req.user.id,
+// adică după id-ul din token, niciodată după un user_id trimis de client.
 
 // JOIN cu categorii, ca răspunsul să conțină și numele categoriei
 const SELECT_TEMA = `
@@ -35,7 +35,7 @@ async function loadTema(req, res) {
         res.status(400).json({ error: "Id invalid" });
         return null;
     }
-    const tema = await getTema(id, DEMO_USER_ID);
+    const tema = await getTema(id, req.user.id);
     if (!tema) {
         res.status(404).json({ error: "Tema nu există" });
         return null;
@@ -47,7 +47,7 @@ async function loadTema(req, res) {
 router.get("/", async (req, res) => {
     const [rows] = await pool.query(
         `${SELECT_TEMA} WHERE t.user_id = ? ORDER BY t.predat ASC, t.created_at DESC, t.id DESC`,
-        [DEMO_USER_ID]
+        [req.user.id]
     );
     res.json(rows.map(mapTema));
 });
@@ -69,9 +69,9 @@ router.post("/", async (req, res) => {
     const [result] = await pool.query(
         `INSERT INTO teme (user_id, categorie_id, titlu, materie, predat, dificultate)
          VALUES (?, ?, ?, ?, ?, ?)`,
-        [DEMO_USER_ID, date.categorie_id, date.titlu, date.materie, date.predat, date.dificultate]
+        [req.user.id, date.categorie_id, date.titlu, date.materie, date.predat, date.dificultate]
     );
-    res.status(201).json(await getTema(result.insertId, DEMO_USER_ID));
+    res.status(201).json(await getTema(result.insertId, req.user.id));
 });
 
 // PATCH /teme/:id (modificare parțială)
@@ -92,9 +92,9 @@ router.patch("/:id", async (req, res) => {
     const set = coloane.map((col) => `${col} = ?`).join(", ");
     await pool.query(
         `UPDATE teme SET ${set} WHERE id = ? AND user_id = ?`,
-        [...coloane.map((col) => date[col]), tema.id, DEMO_USER_ID]
+        [...coloane.map((col) => date[col]), tema.id, req.user.id]
     );
-    res.json(await getTema(tema.id, DEMO_USER_ID));
+    res.json(await getTema(tema.id, req.user.id));
 });
 
 // DELETE /teme/:id
@@ -104,7 +104,7 @@ router.delete("/:id", async (req, res) => {
 
     await pool.query("DELETE FROM teme WHERE id = ? AND user_id = ?", [
         tema.id,
-        DEMO_USER_ID,
+        req.user.id,
     ]);
     res.status(204).end();
 });

@@ -2,6 +2,8 @@ import express from "express";
 import cors from "cors";
 import temeRouter from "./routes/teme.js";
 import categoriiRouter from "./routes/categorii.js";
+import authRouter from "./routes/auth.js";
+import { requireAuth } from "./middleware/auth.js";
 
 const app = express();
 
@@ -12,7 +14,10 @@ app.get("/health", (req, res) => {
     res.json({ status: "ok" });
 });
 
-app.use("/teme", temeRouter);
+app.use("/auth", authRouter);
+
+// Tot ce e sub /teme cere un token valid
+app.use("/teme", requireAuth, temeRouter);
 app.use("/categorii", categoriiRouter);
 
 app.use((req, res) => {

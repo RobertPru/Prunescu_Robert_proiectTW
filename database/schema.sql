@@ -47,12 +47,17 @@ CREATE TABLE teme (
 -- Date inițiale
 INSERT INTO categorii (nume) VALUES ('Laborator'), ('Proiect'), ('Curs');
 
--- Etapa 10: utilizator demo; autentificarea vine în Etapa 11
-INSERT INTO users (id, nume, email, parola_hash)
-VALUES (1, 'Utilizator Demo', 'demo@elearn.local', 'not-set-until-s11');
+-- Utilizatori demo, parola pentru amândoi: parola123 (hash bcrypt, cost 10)
+INSERT INTO users (id, nume, email, parola_hash) VALUES
+  (1, 'Ana Demo', 'ana@elearn.local',
+   '$2b$10$HFA5AEE1YiIQ3gqqta6b9.yxY9arLAxWj9EVfMuje3PeDMuipcoEC'),
+  (2, 'Bogdan Demo', 'bogdan@elearn.local',
+   '$2b$10$HFA5AEE1YiIQ3gqqta6b9.yxY9arLAxWj9EVfMuje3PeDMuipcoEC');
 
+-- Teme diferite pentru fiecare utilizator, ca separarea datelor să se vadă
 INSERT INTO teme (user_id, categorie_id, titlu, materie, predat, dificultate) VALUES
   (1, 2, 'Stage 1 Mockup', 'WebTech', FALSE, 'medie'),
   (1, 1, 'SQL Queries lab', 'Databases', TRUE, 'ridicata'),
   (1, 3, 'Math Homework 3', 'Math', FALSE, 'scazuta'),
-  (1, NULL, 'Temă fără categorie', 'WebTech', FALSE, 'medie');
+  (2, 1, 'Laborator Fizică 2', 'Fizică', FALSE, 'ridicata'),
+  (2, NULL, 'Temă fără categorie', 'WebTech', FALSE, 'medie');

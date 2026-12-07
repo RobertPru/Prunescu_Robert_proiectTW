@@ -78,10 +78,17 @@ Reset the database to the sample data: `docker compose down -v`, then `docker co
 | S10-R8 | README Stage 10 section + AI log | [readme.md](https://github.com/RobertPru/Prunescu_Robert_proiectTW/blob/main/readme.md), [ai-log/etapa-10.md](https://github.com/RobertPru/Prunescu_Robert_proiectTW/blob/main/frontend/ai-log/etapa-10.md) | read |
 | S10-R9 | commit "Stage 10" pushed | [commit history](https://github.com/RobertPru/Prunescu_Robert_proiectTW/commits/main) | commit history |
 
+## Stage 11: authentication
+Register and login with hashed passwords (bcrypt) and JWT. Every assignment belongs to a
+user, and the user id always comes from the token, never from the request body.
+Demo accounts: ana@elearn.local and bogdan@elearn.local, password parola123.
+`backend/.env` needs `JWT_SECRET` (at least 32 characters) and `JWT_EXPIRES_IN`.
+
 ## Status
 - [x] Stage 1: static mockup
 - [x] Stage 2: data logic in JavaScript
 - [x] Stage 3 – Stage 8: React frontend
 - [x] Stage 9: own backend with Express
 - [x] Stage 10: MariaDB and full CRUD
-- [ ] Stage 11: authentication with JWT
+- [x] Stage 11: authentication with JWT
+- [ ] Stage 12: Docker Compose

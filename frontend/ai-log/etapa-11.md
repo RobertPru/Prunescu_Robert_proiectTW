@@ -1,0 +1,6 @@
+# Etapa 11
+
+- **Instrumente folosite:** Claude (Anthropic)
+
+- **Scop:** Conturi de utilizator: înregistrare și autentificare (`backend/src/routes/auth.js`), parole salvate cu bcrypt (cost 10), token JWT semnat cu `JWT_SECRET` din `.env`, verificarea secretului la pornirea serverului, middleware-ul `requireAuth` (`backend/src/middleware/auth.js`) pus în fața rutei `/teme`, iar în `routes/teme.js` `DEMO_USER_ID` a fost înlocuit peste tot cu `req.user.id` (regula de proprietate). În `schema.sql`: doi utilizatori demo (Ana și Bogdan, parola123 ca hash) cu teme diferite. În frontend: `AuthContext`, `ProtectedRoute`, paginile `LoginPage` și `RegisterPage`, token-ul trimis automat din `api.js` și ieșire automată la 401, numele utilizatorului și butonul Ieșire în antet.
+- **Ce am verificat:** am verificat că hash-ul din ghid corespunde parolei `parola123`; `npm run lint` fără erori; cu scriptul de test: fără token și cu token invalid → 401, login greșit și email inexistent → 401 cu același mesaj, register → 201 și 409 la email duplicat, în baza de date parola apare doar ca hash `$2b$`, Ana și Bogdan văd liste diferite, Bogdan primește 404 la GET, PATCH și DELETE pe tema Anei, un `user_id` trimis în corp este ignorat. Token-ul stă în `localStorage` pentru simplitate; știu că aplicațiile reale preferă cookie-uri httpOnly.
