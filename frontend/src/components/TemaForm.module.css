@@ -11,3 +11,14 @@
     color: var(--text);
 }
 .form input[aria-invalid="true"] { border-color: var(--color-ridicata); }
+/* Etapa 10: rândul cu bifa „Predat”, pe o singură linie */
+.form .checkbox {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+}
+.checkbox input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+}

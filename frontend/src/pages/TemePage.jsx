@@ -1,11 +1,18 @@
 import { useEffect, useState } from "react";
 import TemeList from "../components/TemeList.jsx";
 import TemaForm from "../components/TemaForm.jsx";
-import { createTema, deleteTema, fetchTeme, updateTema } from "../api.js";
+import {
+    createTema,
+    deleteTema,
+    fetchCategorii,
+    fetchTeme,
+    updateTema,
+} from "../api.js";
 import styles from "./TemePage.module.css";
 
 export default function TemePage() {
     const [teme, setTeme] = useState([]);
+    const [categorii, setCategorii] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
@@ -14,8 +21,15 @@ export default function TemePage() {
 
         async function load() {
             try {
-                const data = await fetchTeme();
-                if (!ignore) setTeme(data);
+                // cele două cereri pleacă în paralel
+                const [dateTeme, dateCategorii] = await Promise.all([
+                    fetchTeme(),
+                    fetchCategorii(),
+                ]);
+                if (!ignore) {
+                    setTeme(dateTeme);
+                    setCategorii(dateCategorii);
+                }
             } catch (err) {
                 if (!ignore) setError(err.message);
             } finally {
@@ -24,12 +38,14 @@ export default function TemePage() {
         }
 
         load();
-        return () => { ignore = true; };
+        return () => {
+            ignore = true;
+        };
     }, []);
 
     async function handleAdd(nouaTema) {
         const creat = await createTema(nouaTema);
-        setTeme((prev) => [...prev, creat]);
+        setTeme((prev) => [creat, ...prev]); // cele mai noi primele, ca la server
     }
 
     async function handleToggle(id) {
@@ -57,7 +73,7 @@ export default function TemePage() {
         <div className={styles.grid}>
             <section className="panel">
                 <h2>Adaugă temă</h2>
-                <TemaForm onAdd={handleAdd} />
+                <TemaForm categorii={categorii} onSubmit={handleAdd} />
             </section>
 
             <section className="panel">
@@ -76,11 +92,7 @@ export default function TemePage() {
                     </p>
                 )}
                 {!loading && (
-                    <TemeList
-                        teme={teme}
-                        onToggle={handleToggle}
-                        onDelete={handleDelete}
-                    />
+                    <TemeList teme={teme} onToggle={handleToggle} onDelete={handleDelete} />
                 )}
             </section>
         </div>

@@ -2,8 +2,6 @@
   "resource": "teme",
   "title": "titlu",
   "done": "predat",
-  "sample": {
-    "materie": "WebTech",
-    "dificultate": "medie"
-  }
+  "sample": { "materie": "WebTech", "dificultate": "ridicata", "categorie_id": 1 },
+  "categories": "categorii"
 }

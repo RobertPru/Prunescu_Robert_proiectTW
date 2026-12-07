@@ -39,3 +39,6 @@ export function deleteTema(id) {
         method: "DELETE",
     });
 }
+export function fetchCategorii() {
+    return request("/categorii");
+}

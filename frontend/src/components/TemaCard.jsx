@@ -29,6 +29,9 @@ export default function TemaCard({ tema, onToggle, onDelete }) {
                         {tema.materie ? `${tema.materie} · ` : ""}
                         {ETICHETE_DIFICULTATE[tema.dificultate] ?? tema.dificultate}
                     </span>
+                    {tema.categorie_nume && (
+                        <span className={styles.categorie}>{tema.categorie_nume}</span>
+                    )}
                 </div>
             </div>
             <button
