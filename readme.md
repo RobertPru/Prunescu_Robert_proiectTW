@@ -115,3 +115,15 @@ App: http://localhost:8080 · API: http://localhost:3001
 | S11-R7 | refresh keeps the session, logout closes it | [AuthContext.jsx#L7-L44](https://github.com/RobertPru/Prunescu_Robert_proiectTW/blob/main/frontend/src/auth/AuthContext.jsx#L7-L44) | refresh, then Ieșire |
 | S11-R8 | README Stage 11 section + AI log | [readme.md](https://github.com/RobertPru/Prunescu_Robert_proiectTW/blob/main/readme.md), [ai-log/etapa-11.md](https://github.com/RobertPru/Prunescu_Robert_proiectTW/blob/main/frontend/ai-log/etapa-11.md) | read |
 | S11-R9 | commit "Stage 11" pushed | [commit history](https://github.com/RobertPru/Prunescu_Robert_proiectTW/commits/main) | commit history |
+
+## Stage 12: Checklist
+| ID | Requirement | Where (permalink) | How to check |
+| --- | --- | --- | --- |
+| S12-R1 | on a clean clone, compose up --build starts all three services | [docker-compose.yml](https://github.com/RobertPru/Prunescu_Robert_proiectTW/blob/main/docker-compose.yml), [backend/Dockerfile](https://github.com/RobertPru/Prunescu_Robert_proiectTW/blob/main/backend/Dockerfile), [frontend/Dockerfile](https://github.com/RobertPru/Prunescu_Robert_proiectTW/blob/main/frontend/Dockerfile) | clone, `cp .env.example .env`, up |
+| S12-R2 | app opens on 8080 and login works | [docker-compose.yml#L32 (CORS_ORIGIN)](https://github.com/RobertPru/Prunescu_Robert_proiectTW/blob/main/docker-compose.yml#L32), [#L51 (VITE_API_URL)](https://github.com/RobertPru/Prunescu_Robert_proiectTW/blob/main/docker-compose.yml#L51) | open localhost:8080 |
+| S12-R3 | refresh on a detail page is not a 404 | [frontend/nginx.conf#L9 (try_files)](https://github.com/RobertPru/Prunescu_Robert_proiectTW/blob/main/frontend/nginx.conf#L9) | refresh /teme/1 |
+| S12-R4 | data survives compose down + up | [docker-compose.yml (db_data)](https://github.com/RobertPru/Prunescu_Robert_proiectTW/blob/main/docker-compose.yml#L16) | down, up, check |
+| S12-R5 | .env.example in the repo, .env not | [.env.example](https://github.com/RobertPru/Prunescu_Robert_proiectTW/blob/main/.env.example), [.gitignore](https://github.com/RobertPru/Prunescu_Robert_proiectTW/blob/main/.gitignore) | repo file list |
+| S12-R6 | package-lock.json committed for both projects | [backend/package-lock.json](https://github.com/RobertPru/Prunescu_Robert_proiectTW/blob/main/backend/package-lock.json), [frontend/package-lock.json](https://github.com/RobertPru/Prunescu_Robert_proiectTW/blob/main/frontend/package-lock.json) | repo file list |
+| S12-R7 | README Stage 12 section + AI log | [readme.md](https://github.com/RobertPru/Prunescu_Robert_proiectTW/blob/main/readme.md), [ai-log/etapa-12.md](https://github.com/RobertPru/Prunescu_Robert_proiectTW/blob/main/frontend/ai-log/etapa-12.md) | read |
+| S12-R8 | commit "Stage 12" pushed | [commit history](https://github.com/RobertPru/Prunescu_Robert_proiectTW/commits/main) | commit history |
