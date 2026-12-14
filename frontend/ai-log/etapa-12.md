@@ -1,0 +1,6 @@
+# Etapa 12
+
+- **Instrumente folosite:** Claude (Anthropic)
+
+- **Scop:** Containerizarea întregii aplicații: `backend/Dockerfile` (node:22-alpine, `npm ci --omit=dev`, rulează ca utilizatorul `node`, nu root), `frontend/Dockerfile` în doi pași (build cu Node, apoi servire cu nginx, fără Node în imaginea finală), `frontend/nginx.conf` cu `try_files` pentru React Router, fișiere `.dockerignore`, `docker-compose.yml` cu trei servicii (db, backend, frontend), `depends_on` cu `service_healthy`, `DB_HOST: db`, `CORS_ORIGIN` pe portul 8080, `VITE_API_URL` dat ca argument de build (`http://localhost:3001`, adresa văzută de browser, nu `backend:3001`) și `${JWT_SECRET:?...}` pentru secret. `server.js` reîncearcă legătura cu baza de 10 ori, la 3 secunde.
+- **Ce am verificat:** fișierele `package-lock.json` sunt sincronizate cu `package.json` în ambele proiecte (altfel `npm ci` eșuează); `docker compose config --services` listează cele trei servicii; `docker compose up --build` pornește tot; aplicația merge pe http://localhost:8080 cu autentificare; `/teme/1` pe 8080 întoarce aplicația (nu 404 de la nginx); o temă adăugată rămâne după `docker compose down` și `up -d`; testul de pornire de la zero pe o clonă curată, cu `cp .env.example .env`. În `.env` local folosesc un `JWT_SECRET` generat, nu valoarea publică din `.env.example`.
